@@ -13,6 +13,10 @@ class StorePage(LoginRequiredMixin, UserPassesTestMixin,ListView):
     template_name = "products.html"
     model = Products
     
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        return queryset.select_related("category")
+    
     
     def get_context_data(self):
         context = super().get_context_data()

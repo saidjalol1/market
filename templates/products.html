@@ -42,7 +42,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                        {% if products.count > 0 %}
+                        {% if products|length > 0 %}
                             {% for pr in products  %}
                             <tr>
                                 <td>{{ pr.barcode }}</td>

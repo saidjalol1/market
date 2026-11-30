@@ -22,8 +22,23 @@ class Check(models.Model):
     
     def to_pay(self):
         return self.overall() - self.discount()
+    
+    @classmethod
+    def revenue(cls):
+        return sum([i.to_pay() for i in cls.objects.all()])
 
+    @classmethod
+    def total_transactions(cls):
+        return cls.objects.filter(status=True).count()
 
+    @classmethod
+    def user_performace(cls, user_id):
+        transactions_count = cls.objects.filter(status=True, user_id=user_id).count()
+        overall_sale_sum = sum([i.to_pay() for i in cls.objects.filter(status=True, user_id=user_id)])
+        avarage_sale  = overall_sale_sum / transactions_count if overall_sale_sum > 0 and transactions_count > 0 else 0 
+        return (transactions_count, overall_sale_sum, avarage_sale)
+    
+    
 class CheckItem(models.Model):
     product = models.ForeignKey(Products, on_delete=models.CASCADE, related_name="items")
     amount = models.FloatField(default=1)
@@ -52,4 +67,6 @@ class ReturnedItem(models.Model):
     checks = models.ForeignKey(Check, on_delete=models.CASCADE)
     paroduct = models.ForeignKey(Products, on_delete=models.CASCADE)    
     
-
+    @classmethod
+    def total_items_returned(cls):
+        return cls.objects.count()
